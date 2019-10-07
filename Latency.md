@@ -45,7 +45,7 @@ Send packet US -> Europe -> US     150,000,000   ns  150,000 us  150 ms
 
 ### Latency numbers visual
 
-![Latency_Numbers](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/latency_numbers.png)
+![Latency_Numbers](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/latency_numbers.png)
 
 ### Humanized numbers
 

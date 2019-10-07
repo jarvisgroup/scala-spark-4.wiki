@@ -1,4 +1,4 @@
-As we [saw previously](https://github.com/rohitvg/scala-spark-4/wiki/Data-Parallel-to-Distributed-Data-Parallel#apache-spark), **RDDs** are **Spark's Parallel Distributed Collections** abstractions and they're really at the core of spark.
+As we [saw previously](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Data-Parallel-to-Distributed-Data-Parallel#apache-spark), **RDDs** are **Spark's Parallel Distributed Collections** abstractions and they're really at the core of spark.
 
 RDDs seem a lot like **immutable** sequential or parallel Scala collections, as it offers similar functions like `map, flatMap, filter, reduce, fold, aggregate`, etc. 
 

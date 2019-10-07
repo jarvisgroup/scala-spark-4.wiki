@@ -4,7 +4,7 @@ Last lecture, we learned about the **hash partitioners** and **range partitioner
 
 It can bring substantial performance gains, especially in face of shuffles.
 
-[We saw](https://github.com/rohitvg/scala-spark-4/wiki/Shuffling:-What-it-is-and-why-it's-important#example) how using `reduceByKey` instead of `groupByKey` localizes data better due to different partitioning strategy and thus reduces latency to deliver performance gains.
+[We saw](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Shuffling:-What-it-is-and-why-it's-important#example) how using `reduceByKey` instead of `groupByKey` localizes data better due to different partitioning strategy and thus reduces latency to deliver performance gains.
 
 By manually repartition the data, for the same example, we can improve the performance even further. By usnig range partitioners we can optimize the use of `reduceByKey` in that example so that it does not involve any shuffling over the network at all!
 

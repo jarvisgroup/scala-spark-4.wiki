@@ -1,4 +1,4 @@
-[Just like in regular RDDs](https://github.com/rohitvg/scala-spark-4/wiki/RDDs:-Transformation-and-Action#common-transformations-in-the-wild), the operations on Pair RDDs can be broken down into: 
+[Just like in regular RDDs](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/RDDs:-Transformation-and-Action#common-transformations-in-the-wild), the operations on Pair RDDs can be broken down into: 
 
 **Transformations**:
 

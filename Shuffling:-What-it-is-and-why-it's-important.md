@@ -46,7 +46,7 @@ How would this look on a cluster?
 
 Lets say we have 3 nodes and our data is evenly distributed on it, so above operations look like this:
 
-![shuffline](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/shuffline.png)
+![shuffline](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/shuffline.png)
 
 This shuffling is very expensive because of **Latency**.
 
@@ -54,7 +54,7 @@ This shuffling is very expensive because of **Latency**.
 
 Perhaps we can reduce before we shuffle. This could greatly reduce the amount of data we send over network. 
 
-To do this we use `reduceByKey` that we have [seen earlier](https://github.com/rohitvg/scala-spark-4/wiki/Pair-RDDs:-Transformations-and-Actions#reducebykey-transformation).
+To do this we use `reduceByKey` that we have [seen earlier](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Pair-RDDs:-Transformations-and-Actions#reducebykey-transformation).
 
 ```scala
 val purchasesPerMonth = purchasesRdd.map( p => (p.customerId, (1, p.price)) ) // pair RDD
@@ -63,7 +63,7 @@ val purchasesPerMonth = purchasesRdd.map( p => (p.customerId, (1, p.price)) ) //
 ```
 What will this look like on the cluster?
 
-![shuffling_2](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/shuffline_2.png)
+![shuffling_2](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/shuffline_2.png)
 
 **Note**: Here we shuffle considerable less amount of data, just by using `reduceByKey` instead of doing a `groupByKey` followed by `map`.
 

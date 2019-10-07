@@ -22,7 +22,7 @@ In **Spark**, we have these counterparts:
 
 **Laziness/eagerness is how we can limit network communication using the programming model**. 
 
-These properties is how *Spark* provides the benefits [mentioned earlier](https://github.com/rohitvg/scala-spark-4/wiki/Latency#question-how-do-these-numbers-affect-big-data-processing) and is able to aggresively reduce the required network communication, thus addressing latency. This example makes it clear:
+These properties is how *Spark* provides the benefits [mentioned earlier](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Latency#question-how-do-these-numbers-affect-big-data-processing) and is able to aggresively reduce the required network communication, thus addressing latency. This example makes it clear:
 
 Consider a **transformation**:
 ```scala
@@ -39,7 +39,7 @@ val totalChars = lengthsRdd.reduce( _ + _ )
 ```
 Now the transformation is applied on the dataset and the the **action** which is **eager** is applied on the result of that.
 
-Thus, as we [saw previously](https://github.com/rohitvg/scala-spark-4/wiki/Latency#question-how-do-these-numbers-affect-big-data-processing), Spark minimizes latency by aggresively minimizing the network communications by using **lazy transformations** and **eager actions**.
+Thus, as we [saw previously](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Latency#question-how-do-these-numbers-affect-big-data-processing), Spark minimizes latency by aggresively minimizing the network communications by using **lazy transformations** and **eager actions**.
 
 So people erroneously think that after applying a transformation, the result has been computed, whereas in reality, the result is only computed when an *action* is used.
 

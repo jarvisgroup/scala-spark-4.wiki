@@ -74,7 +74,7 @@ case class Person(name: String, age: Int)         StructType(List(StructField("n
 
 It's possible to arbitrarily nest complex data types! For example, below the `Project` type is defined in Scala on the left, and in Spark SQL type on the right.
 
-![complex_sql_types_nesting.png](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/complex_sql_types_nesting.png)
+![complex_sql_types_nesting.png](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/complex_sql_types_nesting.png)
 
 ## Accessing Spark SQL Types
 
@@ -193,7 +193,7 @@ There are 3 ways:
 
 ## DataFrame Transformations: Example
 
-[Recall the previous example](https://github.com/rohitvg/scala-spark-4/wiki/Spark-SQL#an-interesting-sql-query) we saw. **How do we solve this using the DataFrame-API?**
+[Recall the previous example](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Spark-SQL#an-interesting-sql-query) we saw. **How do we solve this using the DataFrame-API?**
 
 ```scala
 case class Employee(id: Int, fname: String, lname: String, age: Int, city: String)

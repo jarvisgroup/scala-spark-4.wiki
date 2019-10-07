@@ -40,7 +40,7 @@ take(n: Int): Array[Row]
 
 ## Joins on DataFrames
 
-These are similar to the Joins on Pair RDDs [that we have previously seen](https://github.com/rohitvg/scala-spark-4/wiki/Joins), with **one major difference**: since DataFrames are not Key/Value pairs, we have to specify which columns we have to join on.
+These are similar to the Joins on Pair RDDs [that we have previously seen](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Joins), with **one major difference**: since DataFrames are not Key/Value pairs, we have to specify which columns we have to join on.
 
 We have the following join types available:
 
@@ -68,7 +68,7 @@ So, as seen, here we have to specify the type of join as a string argument unlik
 
 ### Revisiting previous example for Join
 
-[Recall over previous example](https://github.com/rohitvg/scala-spark-4/wiki/Pair-RDDs:-Joins#inner-join-join):
+[Recall over previous example](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Pair-RDDs:-Joins#inner-join-join):
 
 Here we convert the Pair RDDs to DataFrames using case classes inside the lists and the `toDF` function on them.
 
@@ -162,7 +162,7 @@ Now we can do a filter on the right columns with value `null` to find the exact 
 
 ### Revisiting Scholarship Recipients example
 
-[Lets revisit another example that we have seen](https://github.com/rohitvg/scala-spark-4/wiki/Structured-vs-Unstructured-Data#example).
+[Lets revisit another example that we have seen](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Structured-vs-Unstructured-Data#example).
 
 ```scala
 case class Demographic( id: Int,
@@ -210,7 +210,7 @@ Let's briefly develop some intuition about why structured data and computation e
 
 Remember that Spark SQL sits on top of the Spark framework:
 
-![spark_sql_in_spark_visual]https://github.com/rohitvg/scala-spark-4/raw/master/resources/images/spark_sql_in_spark_visual.png
+![spark_sql_in_spark_visual]https://github.com/jarvisgroup/Spark-scala-tutorial/raw/master/resources/images/spark_sql_in_spark_visual.png
 
 It takes in user programs with this relational DataFrame API. So users can write relational code. Ultimately it spits out highly optimized RDDs that are run on regular Spark. And these highly optimized RDDs are arrived at by this Catalyst optimizer. So on the one hand you put in relational operations. Catalyst optimizer runs, and then we get out on the other end RDDs. 
 

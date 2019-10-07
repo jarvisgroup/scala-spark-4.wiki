@@ -89,7 +89,7 @@ Turns out, possibility 1 is 3.6 times slower than possibility 2, and possibility
 ## Structured and Unstructured Data
 
 All data is not equal structurally. It falls on a spectrum from unstructured to structured.
-![data_spectrum](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/data_spectrum.png)
+![data_spectrum](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/data_spectrum.png)
 
 Example of semistructured data is `json`. It defines its own structure.
 
@@ -115,11 +115,11 @@ and we have a RDD of of Account objects i.e. `RDD[Account]`:
 
 Here **Spark/RDDs** see only Blobs of objects that are called Account. Spark cannot see inside this object or analyze how it may be used or optimized based on that usage. It's opaque.
 
-![spark_sees](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/spark_sees.png)
+![spark_sees](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/spark_sees.png)
 
 On the other hand, a database/Hive performs computations on columns on named and typed values. So everything is know about the structure of the data and hence they are heavily optimized.
 
-![database_sees](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/database_sees.png)
+![database_sees](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/database_sees.png)
 
 So if Spark could see data this way, it could break up the data and optimize on the available information.
 

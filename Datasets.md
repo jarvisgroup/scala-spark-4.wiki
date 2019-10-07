@@ -1,6 +1,6 @@
 When we call a `collect()` on DataFrames,  we get an `Array[org.apaceh.spark.sql.Row]`.
 
-Going back to the [listings example](https://github.com/rohitvg/scala-spark-4/wiki/DataFrames-(1)#example):
+Going back to the [listings example](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/DataFrames-(1)#example):
 
 ```scala
 case class Listing(street: String, zip: Int, price: Int)
@@ -97,7 +97,7 @@ What the heck is a Dataset?
 
 **Example**
 
-Going back to the [listings example](https://github.com/rohitvg/scala-spark-4/wiki/DataFrames-(1)#example):
+Going back to the [listings example](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/DataFrames-(1)#example):
 
 Lets calculate the average home price per zipcode with Datasets this time. Assuming listingDS is of type `Dataset[Listing]` instead of a DataFrame:
 
@@ -257,7 +257,7 @@ So, how to group and aggregate:
 2. use an aggregation operation on `KeyValueGroupedDataset` and get back a `Dataset`.
 
 
-[Compare this with DataFrames](https://github.com/rohitvg/scala-spark-4/wiki/DataFrames-(1)#grouping-and-aggregating-on-dataframes).
+[Compare this with DataFrames](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/DataFrames-(1)#grouping-and-aggregating-on-dataframes).
 
 **NOTE:** using a `groupBy` on a Dataset gives back a `RelationalGroupedDataset` which after running the aggregation operation returns a `DataFrame`.
 

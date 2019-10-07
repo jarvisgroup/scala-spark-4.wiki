@@ -20,7 +20,7 @@ val filtered = rdd.map(...).filter(...).persist()
 val count = filtered.count()
 val reduced = filtered.reduce()
 ```
-![lineage_graph](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/lineage_graph.png)
+![lineage_graph](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/lineage_graph.png)
 
 ## How RDDs are represented
 
@@ -31,11 +31,11 @@ RDDs are made up of 4 parts:
 * A **function** for computing the dataset based on its parent RDDs.
 * **Metadata** about it partitioning scheme and data placement.
 
-![rdd_anatomy_1](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/rdd_anatomy_1.png) ![rdd_anatomy_2](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/rdd_anatomy_2.png)
+![rdd_anatomy_1](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/rdd_anatomy_1.png) ![rdd_anatomy_2](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/rdd_anatomy_2.png)
 
 ## RDD Dependencies and Shuffles
 
-[Previously](https://github.com/rohitvg/scala-spark-4/wiki/Optimizing-with-Partitioners#how-do-i-know-when-a-shuffle-will-occur) we saw the **Rule of thumb**: a shuffle can occur when the resulting RDD depends on other elements from the same RDD or another RDD.
+[Previously](https://github.com/jarvisgroup/Spark-scala-tutorial/wiki/Optimizing-with-Partitioners#how-do-i-know-when-a-shuffle-will-occur) we saw the **Rule of thumb**: a shuffle can occur when the resulting RDD depends on other elements from the same RDD or another RDD.
 
 **In fact, RDD dependencies encode when data must move across network.** Thus they tell us when data is going to be shuffled.
 
@@ -56,17 +56,17 @@ Transformations cause shuffles, and can have 2 kinds of dependencies:
 
 ### Visual: Narrow dependencies Vs. Wide dependencies
 
-![narrow_vs_wide_dependencies](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/narrow_vs_wide_dependencies.png)
+![narrow_vs_wide_dependencies](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/narrow_vs_wide_dependencies.png)
 
 ### Visual: Example
 
 Assume that we have a following DAG: 
 
-![visual_dag](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/visual_dag.png)
+![visual_dag](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/visual_dag.png)
 
 What do the dependencies look like? Which are wide and which are narrow?
 
-![visual_dag_resolved](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/visual_dag_resolved.png)
+![visual_dag_resolved](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/visual_dag_resolved.png)
 
 The B to G `join` is narrow because `groupByKey` already partitions the keys and places them appropriately in B after shuffling.
 
@@ -157,10 +157,10 @@ Thus we get Fault Tolerance without having to write the RDDs/Data to the disk! T
 
 Lets assume one of our partitions from our previous example fails:
 
-![fault_tol_1](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/fault_tol_1.png)
+![fault_tol_1](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/fault_tol_1.png)
 
 We only have to recompute the data shown below to get back on track:
 
-![fault_tol_2](https://github.com/rohitvg/scala-spark-4/blob/master/resources/images/fault_tol_2.png)
+![fault_tol_2](https://github.com/jarvisgroup/Spark-scala-tutorial/blob/master/resources/images/fault_tol_2.png)
 
 Recomputing missing partitions is **fast for narrow** but **slow for wide** dependencies. So if above, a partition in G would have failed, it would have taken us more time to recompute that partition. So losing partitions that were derived from a transformation with wide dependencies, can be much slower. 
